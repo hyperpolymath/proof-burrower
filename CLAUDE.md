@@ -36,3 +36,40 @@ Keep another format only where a consumer the owner does not control
 would break (for example a tool that rewrites the file). Record why
 beside the file. Tools the owner controls are changed to handle the
 standard instead of being exempted.
+
+### Proofing (normative: `3-practice/PROOF-POLICY.adoc`)
+
+The estate proof and verification policy is normative for this
+repository; this section is only a pointer and a short mapping. Read that
+file, not this summary.
+
+| Obligation | Verifier |
+|------------|----------|
+| First-party Rust (`burrower-core`, `-cli`, `-wasm`) | Creusot with Pearlite contracts, and Verus (§1.2) |
+| APIs, ABIs, wire formats, engineering properties | Idris2 |
+| Theory (anything true of any implementation) | Agda, rechecked in Rocq and Lean |
+
+- Canonical Agda invocation, in recipes and CI alike:
+  `agda --safe --without-K --cubical-compatible <module.agda>`.
+  `--cubical-compatible` is not full `--cubical`. Pin and record the Agda
+  version and standard library with each source commit and proof result.
+- Proof grades are PROOF-POLICY §8 *Proof Witness Grades*, weakest to
+  strongest, always with the
+  prefix: `PWG-3` (Agda checks under §2.1, with a receipt) < `PWG-2i` (one
+  Rocq or Lean leg, kernel-checked and RECONCILED) < `PWG-2ii` (both legs)
+  < `PWG-1` (per-commit receipts from a pinned headless checker). A non-DTT
+  witness such as Isabelle/HOL is the tag `+foundation-diverse`, not a
+  grade. Grades are derived from receipts, never asserted. Report a census
+  with its denominator, never a percentage.
+- Missing tools, incompatible dependencies or failed theorems are open
+  obligations. Do not skip proofs or weaken flags to make a check green.
+- Escape hatches follow `docs/TRUSTED-BASE-REDUCTION-POLICY.adoc` and are
+  recorded in `docs/proof-debt.adoc`.
+- An ECHIDNA result is *evidence about someone else's proof*. Burrower
+  records the grade it was told and never asserts one it derived.
+
+Status for this repo: DOM-1 and DOM-2 (Agda theory) are `PWG-3` (2 of 2),
+derived from `docs/reports/2026-11-09-agda-cone-receipts.jsonl`; no Rocq or
+Lean leg yet. See
+`docs/status/PROOF-STATUS.adoc` and
+`docs/reports/audit/2026-11-01-echidna-topology-audit.adoc`.
